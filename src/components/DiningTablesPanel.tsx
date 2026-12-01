@@ -11,29 +11,30 @@ import { useSimulation } from '../store/useSimulationStore';
 import { DiningTableUnit } from '../types/ops';
 
 const CLUSTERS: Array<{ id: string; title: string; subtitle: string; zone: 'UPPER' | 'LOWER' }> = [
-  { id: 'BANK_A', title: 'Bank A • Upper Left Wall', subtitle: 'Family Merge Priority (T1–T3)', zone: 'UPPER' },
-  { id: 'BANK_C', title: 'Bank C • Upper Aisle', subtitle: 'Family & Group Overflow (T7–T9)', zone: 'UPPER' },
-  { id: 'BANK_B', title: 'Bank B • Lower Left Wall', subtitle: 'Mixed 2P / 4P Seating (T4–T6)', zone: 'LOWER' },
-  { id: 'BANK_D', title: 'Bank D • Lower Aisle (Entrance)', subtitle: 'Quick-Turnover 1–2P Priority (T10–T12)', zone: 'LOWER' },
+  { id: 'BANK_A', title: 'Bank A • Upper Left Wall', subtitle: 'Family Merge Priority (T1–T4)', zone: 'UPPER' },
+  { id: 'BANK_C', title: 'Bank C • Upper Aisle', subtitle: 'Family & Group Overflow (T10–T13)', zone: 'UPPER' },
+  { id: 'BANK_B', title: 'Bank B • Lower Left Wall', subtitle: 'Mixed 2P / 4P Seating (T5–T9)', zone: 'LOWER' },
+  { id: 'BANK_D', title: 'Bank D • Lower Aisle (Entrance)', subtitle: 'Quick-Turnover 1–2P Priority (T14–T18)', zone: 'LOWER' },
 ];
 
 const STATE_BADGES: Record<DiningTableUnit['state'], { label: string; cls: string }> = {
-  FREE: { label: 'Free', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+  FREE: { label: 'Open', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
   OCCUPIED_ORDERING: { label: 'Ordering', cls: 'bg-sky-100 text-sky-800 border-sky-200' },
-  WAITING_FOOD: { label: 'Waiting SLA', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
-  EATING: { label: 'Eating', cls: 'bg-teal-100 text-teal-800 border-teal-200' },
-  NEEDS_CLEANING: { label: 'Needs Clean', cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+  WAITING_FOOD: { label: 'Waiting Food', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+  EATING: { label: 'Dining', cls: 'bg-teal-100 text-teal-800 border-teal-200' },
+  NEEDS_CLEANING: { label: 'Needs Clear', cls: 'bg-rose-100 text-rose-800 border-rose-200' },
 };
 
 export const DiningTablesPanel: React.FC = () => {
   const { state, actions } = useSimulation();
 
+  const totalSeats = state.tables.length * 2;
   const primaryTables = state.tables.filter((t) => t.mergedIntoId === null);
   const occupiedSeats = primaryTables
     .filter((t) => t.state !== 'FREE')
     .reduce((acc, t) => acc + t.seats, 0);
   const activeMerges = primaryTables.filter((t) => t.mergedUnitIds.length > 1).length;
-  const sqFtEfficiency = Math.min(98, Math.round((occupiedSeats / 24) * 100));
+  const sqFtEfficiency = Math.min(98, Math.round((occupiedSeats / Math.max(1, totalSeats)) * 100));
 
   return (
     <div className="space-y-4">
@@ -45,7 +46,7 @@ export const DiningTablesPanel: React.FC = () => {
             <span>Small-Space Modular Seating & Auto-Merge Engine</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            12 modular 2-seaters auto-merge into 4P/6P for families in Upper Zone, protecting Entrance seats for rapid solo/duo turnover.
+            {state.tables.length} modular 2-seaters ({totalSeats} seats) auto-merge into 4P/6P tables for families in Upper Zone, keeping Entrance tables free for quick solo/duo diners.
           </p>
         </div>
 
@@ -72,7 +73,7 @@ export const DiningTablesPanel: React.FC = () => {
         <div className="bg-white rounded-xl border border-stone-200 p-3">
           <div className="text-[11px] font-medium text-slate-500">Seats Occupied</div>
           <div className="text-xl font-display font-bold text-slate-900 tabular-nums mt-0.5">
-            {occupiedSeats} <span className="text-xs font-normal text-slate-400">/ 24</span>
+            {occupiedSeats} <span className="text-xs font-normal text-slate-400">/ {totalSeats}</span>
           </div>
         </div>
         <div className="bg-white rounded-xl border border-stone-200 p-3">

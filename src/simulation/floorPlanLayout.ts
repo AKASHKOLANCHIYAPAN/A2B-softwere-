@@ -3,6 +3,9 @@ import { DiningTableUnit } from '../types/ops';
 export const LOGICAL_WIDTH = 640;
 export const LOGICAL_HEIGHT = 880;
 
+export const TABLE_UNIT_WIDTH = 62;
+export const TABLE_UNIT_HEIGHT = 38;
+
 export const HEATMAP_CELL_SIZE = 20;
 export const HEATMAP_COLS = Math.ceil(LOGICAL_WIDTH / HEATMAP_CELL_SIZE); // 32
 export const HEATMAP_ROWS = Math.ceil(LOGICAL_HEIGHT / HEATMAP_CELL_SIZE); // 44
@@ -24,7 +27,7 @@ export const ZONES: Record<string, RectZone> = {
   SWEET_BAY: { id: 'SWEET_BAY', label: 'Sweet Making & Refill Bay', x: 416, y: 44, w: 190, h: 86 },
   EXPEDITE_WINDOW: { id: 'EXPEDITE_WINDOW', label: 'Expedite / Pass-Through Window', x: 204, y: 186, w: 174, h: 28 },
 
-  DINING_AREA: { id: 'DINING_AREA', label: 'DINING AREA', sublabel: 'Narrow Modular Hall (24 Seats)', x: 16, y: 218, w: 304, h: 646 },
+  DINING_AREA: { id: 'DINING_AREA', label: 'DINING AREA', sublabel: '18 Modular Tables (36 Seats)', x: 16, y: 218, w: 304, h: 646 },
   ENTRANCE: { id: 'ENTRANCE', label: 'MAIN ENTRANCE', x: 52, y: 856, w: 104, h: 14 },
 
   SWEET_STALL: { id: 'SWEET_STALL', label: 'SWEET STALL', sublabel: 'Glass Display & Trays', x: 388, y: 218, w: 236, h: 204 },
@@ -42,32 +45,44 @@ export interface WaypointNode {
 export const WAYPOINT_NODES: Record<string, WaypointNode> = {
   // Entrance & Dining Foyer
   ENTRANCE: { id: 'ENTRANCE', x: 104, y: 848, neighbors: ['FOYER_WEST'] },
-  FOYER_WEST: { id: 'FOYER_WEST', x: 158, y: 795, neighbors: ['ENTRANCE', 'AISLE_LOW_3', 'FOYER_MID'] },
-  FOYER_MID: { id: 'FOYER_MID', x: 255, y: 795, neighbors: ['FOYER_WEST', 'PROM_POS_EXIT'] },
+  FOYER_WEST: { id: 'FOYER_WEST', x: 158, y: 790, neighbors: ['ENTRANCE', 'AISLE_LOW_5', 'FOYER_MID'] },
+  FOYER_MID: { id: 'FOYER_MID', x: 255, y: 790, neighbors: ['FOYER_WEST', 'PROM_POS_EXIT'] },
 
   // Dining Center Aisle (vertical spine x=158)
-  AISLE_LOW_3: { id: 'AISLE_LOW_3', x: 158, y: 658, neighbors: ['FOYER_WEST', 'AISLE_LOW_2', 'T6', 'T12'] },
-  AISLE_LOW_2: { id: 'AISLE_LOW_2', x: 158, y: 604, neighbors: ['AISLE_LOW_3', 'AISLE_LOW_1', 'T5', 'T11'] },
-  AISLE_LOW_1: { id: 'AISLE_LOW_1', x: 158, y: 548, neighbors: ['AISLE_LOW_2', 'AISLE_MID', 'T4', 'T10'] },
-  AISLE_MID: { id: 'AISLE_MID', x: 158, y: 465, neighbors: ['AISLE_LOW_1', 'AISLE_UP_3', 'MID_ARCH_IN'] },
-  AISLE_UP_3: { id: 'AISLE_UP_3', x: 158, y: 392, neighbors: ['AISLE_MID', 'AISLE_UP_2', 'T3', 'T9'] },
-  AISLE_UP_2: { id: 'AISLE_UP_2', x: 158, y: 338, neighbors: ['AISLE_UP_3', 'AISLE_UP_1', 'T2', 'T8'] },
-  AISLE_UP_1: { id: 'AISLE_UP_1', x: 158, y: 282, neighbors: ['AISLE_UP_2', 'EXPEDITE_PICKUP', 'T1', 'T7'] },
+  AISLE_LOW_5: { id: 'AISLE_LOW_5', x: 158, y: 699, neighbors: ['FOYER_WEST', 'AISLE_LOW_4', 'T9', 'T18'] },
+  AISLE_LOW_4: { id: 'AISLE_LOW_4', x: 158, y: 653, neighbors: ['AISLE_LOW_5', 'AISLE_LOW_3', 'T8', 'T17'] },
+  AISLE_LOW_3: { id: 'AISLE_LOW_3', x: 158, y: 607, neighbors: ['AISLE_LOW_4', 'AISLE_LOW_2', 'T7', 'T16'] },
+  AISLE_LOW_2: { id: 'AISLE_LOW_2', x: 158, y: 561, neighbors: ['AISLE_LOW_3', 'AISLE_LOW_1', 'T6', 'T15'] },
+  AISLE_LOW_1: { id: 'AISLE_LOW_1', x: 158, y: 515, neighbors: ['AISLE_LOW_2', 'AISLE_MID', 'T5', 'T14'] },
 
-  // Table Docks
-  T1: { id: 'T1', x: 112, y: 282, neighbors: ['AISLE_UP_1'] },
-  T2: { id: 'T2', x: 112, y: 338, neighbors: ['AISLE_UP_2'] },
-  T3: { id: 'T3', x: 112, y: 392, neighbors: ['AISLE_UP_3'] },
-  T4: { id: 'T4', x: 112, y: 548, neighbors: ['AISLE_LOW_1'] },
-  T5: { id: 'T5', x: 112, y: 604, neighbors: ['AISLE_LOW_2'] },
-  T6: { id: 'T6', x: 112, y: 658, neighbors: ['AISLE_LOW_3'] },
+  AISLE_MID: { id: 'AISLE_MID', x: 158, y: 462, neighbors: ['AISLE_LOW_1', 'AISLE_UP_4', 'MID_ARCH_IN'] },
 
-  T7: { id: 'T7', x: 204, y: 282, neighbors: ['AISLE_UP_1'] },
-  T8: { id: 'T8', x: 204, y: 338, neighbors: ['AISLE_UP_2'] },
-  T9: { id: 'T9', x: 204, y: 392, neighbors: ['AISLE_UP_3'] },
-  T10: { id: 'T10', x: 204, y: 548, neighbors: ['AISLE_LOW_1'] },
-  T11: { id: 'T11', x: 204, y: 604, neighbors: ['AISLE_LOW_2'] },
-  T12: { id: 'T12', x: 204, y: 658, neighbors: ['AISLE_LOW_3'] },
+  AISLE_UP_4: { id: 'AISLE_UP_4', x: 158, y: 409, neighbors: ['AISLE_MID', 'AISLE_UP_3', 'T4', 'T13'] },
+  AISLE_UP_3: { id: 'AISLE_UP_3', x: 158, y: 363, neighbors: ['AISLE_UP_4', 'AISLE_UP_2', 'T3', 'T12'] },
+  AISLE_UP_2: { id: 'AISLE_UP_2', x: 158, y: 317, neighbors: ['AISLE_UP_3', 'AISLE_UP_1', 'T2', 'T11'] },
+  AISLE_UP_1: { id: 'AISLE_UP_1', x: 158, y: 271, neighbors: ['AISLE_UP_2', 'EXPEDITE_PICKUP', 'T1', 'T10'] },
+
+  // Left Wall Table Docks (T1-T4 Upper, T5-T9 Lower)
+  T1: { id: 'T1', x: 112, y: 271, neighbors: ['AISLE_UP_1'] },
+  T2: { id: 'T2', x: 112, y: 317, neighbors: ['AISLE_UP_2'] },
+  T3: { id: 'T3', x: 112, y: 363, neighbors: ['AISLE_UP_3'] },
+  T4: { id: 'T4', x: 112, y: 409, neighbors: ['AISLE_UP_4'] },
+  T5: { id: 'T5', x: 112, y: 515, neighbors: ['AISLE_LOW_1'] },
+  T6: { id: 'T6', x: 112, y: 561, neighbors: ['AISLE_LOW_2'] },
+  T7: { id: 'T7', x: 112, y: 607, neighbors: ['AISLE_LOW_3'] },
+  T8: { id: 'T8', x: 112, y: 653, neighbors: ['AISLE_LOW_4'] },
+  T9: { id: 'T9', x: 112, y: 699, neighbors: ['AISLE_LOW_5'] },
+
+  // Center Aisle Table Docks (T10-T13 Upper, T14-T18 Lower)
+  T10: { id: 'T10', x: 204, y: 271, neighbors: ['AISLE_UP_1'] },
+  T11: { id: 'T11', x: 204, y: 317, neighbors: ['AISLE_UP_2'] },
+  T12: { id: 'T12', x: 204, y: 363, neighbors: ['AISLE_UP_3'] },
+  T13: { id: 'T13', x: 204, y: 409, neighbors: ['AISLE_UP_4'] },
+  T14: { id: 'T14', x: 204, y: 515, neighbors: ['AISLE_LOW_1'] },
+  T15: { id: 'T15', x: 204, y: 561, neighbors: ['AISLE_LOW_2'] },
+  T16: { id: 'T16', x: 204, y: 607, neighbors: ['AISLE_LOW_3'] },
+  T17: { id: 'T17', x: 204, y: 653, neighbors: ['AISLE_LOW_4'] },
+  T18: { id: 'T18', x: 204, y: 699, neighbors: ['AISLE_LOW_5'] },
 
   // Expedite & Pass-Throughs
   EXPEDITE_PICKUP: { id: 'EXPEDITE_PICKUP', x: 288, y: 236, neighbors: ['AISLE_UP_1', 'UP_ARCH'] },
@@ -86,7 +101,7 @@ export const WAYPOINT_NODES: Record<string, WaypointNode> = {
 
   PROM_POS_Q1: { id: 'PROM_POS_Q1', x: 356, y: 705, neighbors: ['PROM_JUICE_Q3', 'PROM_POS_Q2'] },
   PROM_POS_Q2: { id: 'PROM_POS_Q2', x: 356, y: 748, neighbors: ['PROM_POS_Q1', 'PROM_POS_EXIT'] },
-  PROM_POS_EXIT: { id: 'PROM_POS_EXIT', x: 356, y: 795, neighbors: ['PROM_POS_Q2', 'FOYER_MID'] },
+  PROM_POS_EXIT: { id: 'PROM_POS_EXIT', x: 356, y: 790, neighbors: ['PROM_POS_Q2', 'FOYER_MID'] },
 
   // Kitchen & Sweet Service Corridor (internal staff graph)
   K_GRIDDLE: { id: 'K_GRIDDLE', x: 115, y: 152, neighbors: ['K_EXPEDITE'] },
@@ -192,25 +207,31 @@ export function createInitialTables(): DiningTableUnit[] {
     x: number;
     y: number;
   }> = [
-    // Bank A: Upper Left Wall
-    { id: 'T1', label: 'T1', clusterId: 'BANK_A', slotIndex: 0, zone: 'UPPER', side: 'LEFT_WALL', x: 36, y: 260 },
-    { id: 'T2', label: 'T2', clusterId: 'BANK_A', slotIndex: 1, zone: 'UPPER', side: 'LEFT_WALL', x: 36, y: 316 },
-    { id: 'T3', label: 'T3', clusterId: 'BANK_A', slotIndex: 2, zone: 'UPPER', side: 'LEFT_WALL', x: 36, y: 372 },
+    // Bank A: Upper Left Wall (4 modular 2-seaters)
+    { id: 'T1', label: 'T1', clusterId: 'BANK_A', slotIndex: 0, zone: 'UPPER', side: 'LEFT_WALL', x: 35, y: 252 },
+    { id: 'T2', label: 'T2', clusterId: 'BANK_A', slotIndex: 1, zone: 'UPPER', side: 'LEFT_WALL', x: 35, y: 298 },
+    { id: 'T3', label: 'T3', clusterId: 'BANK_A', slotIndex: 2, zone: 'UPPER', side: 'LEFT_WALL', x: 35, y: 344 },
+    { id: 'T4', label: 'T4', clusterId: 'BANK_A', slotIndex: 3, zone: 'UPPER', side: 'LEFT_WALL', x: 35, y: 390 },
 
-    // Bank B: Lower Left Wall
-    { id: 'T4', label: 'T4', clusterId: 'BANK_B', slotIndex: 0, zone: 'LOWER', side: 'LEFT_WALL', x: 36, y: 526 },
-    { id: 'T5', label: 'T5', clusterId: 'BANK_B', slotIndex: 1, zone: 'LOWER', side: 'LEFT_WALL', x: 36, y: 582 },
-    { id: 'T6', label: 'T6', clusterId: 'BANK_B', slotIndex: 2, zone: 'LOWER', side: 'LEFT_WALL', x: 36, y: 638 },
+    // Bank B: Lower Left Wall (5 modular 2-seaters)
+    { id: 'T5', label: 'T5', clusterId: 'BANK_B', slotIndex: 0, zone: 'LOWER', side: 'LEFT_WALL', x: 35, y: 496 },
+    { id: 'T6', label: 'T6', clusterId: 'BANK_B', slotIndex: 1, zone: 'LOWER', side: 'LEFT_WALL', x: 35, y: 542 },
+    { id: 'T7', label: 'T7', clusterId: 'BANK_B', slotIndex: 2, zone: 'LOWER', side: 'LEFT_WALL', x: 35, y: 588 },
+    { id: 'T8', label: 'T8', clusterId: 'BANK_B', slotIndex: 3, zone: 'LOWER', side: 'LEFT_WALL', x: 35, y: 634 },
+    { id: 'T9', label: 'T9', clusterId: 'BANK_B', slotIndex: 4, zone: 'LOWER', side: 'LEFT_WALL', x: 35, y: 680 },
 
-    // Bank C: Upper Aisle
-    { id: 'T7', label: 'T7', clusterId: 'BANK_C', slotIndex: 0, zone: 'UPPER', side: 'AISLE', x: 224, y: 260 },
-    { id: 'T8', label: 'T8', clusterId: 'BANK_C', slotIndex: 1, zone: 'UPPER', side: 'AISLE', x: 224, y: 316 },
-    { id: 'T9', label: 'T9', clusterId: 'BANK_C', slotIndex: 2, zone: 'UPPER', side: 'AISLE', x: 224, y: 372 },
+    // Bank C: Upper Aisle (4 modular 2-seaters)
+    { id: 'T10', label: 'T10', clusterId: 'BANK_C', slotIndex: 0, zone: 'UPPER', side: 'AISLE', x: 222, y: 252 },
+    { id: 'T11', label: 'T11', clusterId: 'BANK_C', slotIndex: 1, zone: 'UPPER', side: 'AISLE', x: 222, y: 298 },
+    { id: 'T12', label: 'T12', clusterId: 'BANK_C', slotIndex: 2, zone: 'UPPER', side: 'AISLE', x: 222, y: 344 },
+    { id: 'T13', label: 'T13', clusterId: 'BANK_C', slotIndex: 3, zone: 'UPPER', side: 'AISLE', x: 222, y: 390 },
 
-    // Bank D: Lower Aisle (Closest to Entrance — priority solo/duo quick turnover)
-    { id: 'T10', label: 'T10', clusterId: 'BANK_D', slotIndex: 0, zone: 'LOWER', side: 'AISLE', x: 224, y: 526 },
-    { id: 'T11', label: 'T11', clusterId: 'BANK_D', slotIndex: 1, zone: 'LOWER', side: 'AISLE', x: 224, y: 582 },
-    { id: 'T12', label: 'T12', clusterId: 'BANK_D', slotIndex: 2, zone: 'LOWER', side: 'AISLE', x: 224, y: 638 },
+    // Bank D: Lower Aisle (5 modular 2-seaters closest to Entrance — quick solo/duo priority)
+    { id: 'T14', label: 'T14', clusterId: 'BANK_D', slotIndex: 0, zone: 'LOWER', side: 'AISLE', x: 222, y: 496 },
+    { id: 'T15', label: 'T15', clusterId: 'BANK_D', slotIndex: 1, zone: 'LOWER', side: 'AISLE', x: 222, y: 542 },
+    { id: 'T16', label: 'T16', clusterId: 'BANK_D', slotIndex: 2, zone: 'LOWER', side: 'AISLE', x: 222, y: 588 },
+    { id: 'T17', label: 'T17', clusterId: 'BANK_D', slotIndex: 3, zone: 'LOWER', side: 'AISLE', x: 222, y: 634 },
+    { id: 'T18', label: 'T18', clusterId: 'BANK_D', slotIndex: 4, zone: 'LOWER', side: 'AISLE', x: 222, y: 680 },
   ];
 
   return defs.map((d) => ({
@@ -224,8 +245,8 @@ export function createInitialTables(): DiningTableUnit[] {
     baseY: d.y,
     x: d.x,
     y: d.y,
-    width: 60,
-    height: 42,
+    width: TABLE_UNIT_WIDTH,
+    height: TABLE_UNIT_HEIGHT,
     seats: 2,
     state: 'FREE',
     mergedIntoId: null,

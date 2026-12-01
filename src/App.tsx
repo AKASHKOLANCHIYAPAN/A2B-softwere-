@@ -8,6 +8,7 @@ import {
   Mail,
   PanelLeftClose,
   PanelLeftOpen,
+  Presentation,
   RotateCcw,
   Sparkles,
   Store,
@@ -34,10 +35,10 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ 
   { id: 'EXPRESS_POS', label: 'Express POS', icon: Zap },
   { id: 'SWEET_STALL', label: 'Sweet Stall', icon: Store },
   { id: 'DINING_TABLES', label: 'Dining & Tables', icon: UtensilsCrossed },
-  { id: 'KITCHEN_KDS', label: 'Kitchen KDS', icon: ChefHat },
-  { id: 'OPTIMIZER_LAB', label: 'Optimizer Lab', icon: Gauge },
-  { id: 'STAFF_TRACKER', label: 'Staff Tracker', icon: UserCheck },
-  { id: 'HR_REPORT', label: 'HR Mail Report', icon: Mail },
+  { id: 'KITCHEN_KDS', label: 'Kitchen Screen (KDS)', icon: ChefHat },
+  { id: 'OPTIMIZER_LAB', label: 'Delivery Optimizer', icon: Gauge },
+  { id: 'STAFF_TRACKER', label: 'Staff & Workload', icon: UserCheck },
+  { id: 'HR_REPORT', label: 'Daily HR Email', icon: Mail },
 ];
 
 const DashboardShell: React.FC = () => {
@@ -135,6 +136,17 @@ const DashboardShell: React.FC = () => {
               <span>{splitMapOpen ? 'Split Live Map: ON' : 'Split Live Map: OFF'}</span>
             </button>
           )}
+
+          <a
+            href="/presentation.html"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold transition"
+            title="Open Architecture & Tech Stack Presentation Preview"
+          >
+            <Presentation className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Slides / PPT</span>
+          </a>
 
           <button
             onClick={actions.resetSimulation}

@@ -37,6 +37,7 @@ export const CommandCenterRightPanel: React.FC<{ onNavigate: (tab: NavTab) => vo
       100
   );
 
+  const totalSeats = state.tables.length * 2;
   const primaryTables = state.tables.filter((t) => t.mergedIntoId === null);
   const occupiedSeats = primaryTables
     .filter((t) => t.state !== 'FREE')
@@ -50,35 +51,38 @@ export const CommandCenterRightPanel: React.FC<{ onNavigate: (tab: NavTab) => vo
       <div className="grid grid-cols-2 gap-2.5">
         <div className="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-xs">
           <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-            <span>Avg Delivery SLA</span>
+            <span>Avg Delivery Time</span>
             <Clock className="w-3.5 h-3.5 text-emerald-600" />
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span className="text-xl font-display font-bold text-slate-900 tabular-nums">
-              {activeAvgMin.toFixed(1)}m
+              {activeAvgMin.toFixed(1)} min
             </span>
             <span
               className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                 isOpt ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-slate-600'
               }`}
             >
-              {isOpt ? `-${deltaPct}% vs Std` : 'Baseline'}
+              {isOpt ? `${deltaPct}% faster` : 'Standard'}
             </span>
+          </div>
+          <div className="text-[10px] text-slate-400 mt-0.5">
+            {isOpt ? 'Zone runners + batching active' : 'Unbatched FIFO runner mode'}
           </div>
         </div>
 
         <div className="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-xs">
           <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-            <span>Shift Revenue</span>
+            <span>Today&apos;s Revenue</span>
             <IndianRupee className="w-3.5 h-3.5 text-amber-600" />
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span className="text-xl font-display font-bold text-slate-900 tabular-nums">
               ₹{state.totalRevenue.toLocaleString('en-IN')}
             </span>
-            <span className="text-[10px] font-semibold text-slate-500 tabular-nums">
-              {state.posOrdersCount} ord
-            </span>
+          </div>
+          <div className="text-[10px] text-slate-400 mt-0.5 tabular-nums">
+            {state.posOrdersCount} orders • {state.totalCustomersServed} guests served
           </div>
         </div>
 
@@ -87,16 +91,19 @@ export const CommandCenterRightPanel: React.FC<{ onNavigate: (tab: NavTab) => vo
           className="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-xs cursor-pointer hover:border-amber-300 transition"
         >
           <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-            <span>Dining Capacity</span>
+            <span>Dining Seats Used</span>
             <Users className="w-3.5 h-3.5 text-indigo-600" />
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span className="text-xl font-display font-bold text-slate-900 tabular-nums">
-              {occupiedSeats}/24
+              {occupiedSeats} / {totalSeats}
             </span>
             <span className="text-[10px] font-semibold text-indigo-700">
-              {activeMerges} Auto-Merged
+              {activeMerges} Merged
             </span>
+          </div>
+          <div className="text-[10px] text-slate-400 mt-0.5">
+            {state.tables.length} modular 2P tables • Tap to view
           </div>
         </div>
 
@@ -105,16 +112,16 @@ export const CommandCenterRightPanel: React.FC<{ onNavigate: (tab: NavTab) => vo
           className="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-xs cursor-pointer hover:border-amber-300 transition"
         >
           <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-            <span>Sweet Stall Alerts</span>
+            <span>Sweet Stall Stock</span>
             <Layers className="w-3.5 h-3.5 text-amber-600" />
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span className="text-xl font-display font-bold text-slate-900 tabular-nums">
-              {lowTrays.length}
+              {lowTrays.length === 0 ? '5 / 5 OK' : `${lowTrays.length} Refill`}
             </span>
-            <span className="text-[10px] font-semibold text-amber-700">
-              {lowTrays.length > 0 ? `${lowTrays[0].shortName} <25%` : 'All Trays Healthy'}
-            </span>
+          </div>
+          <div className="text-[10px] text-amber-700 font-medium mt-0.5">
+            {lowTrays.length > 0 ? `${lowTrays[0].shortName} below 25%` : 'All trays above 25% threshold'}
           </div>
         </div>
       </div>

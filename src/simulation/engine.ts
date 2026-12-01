@@ -25,6 +25,7 @@ import {
   HEATMAP_CELL_SIZE,
   HEATMAP_COLS,
   HEATMAP_ROWS,
+  TABLE_UNIT_HEIGHT,
   WAYPOINT_NODES,
 } from './floorPlanLayout';
 
@@ -385,23 +386,25 @@ export function createInitialSimulationState(): SimulationState {
     _slaTotalCount: 52,
   };
 
-  // Seed active floor entities so the floor plan is alive immediately on load!
+  // Seed active floor entities so the 18-table floor plan is alive immediately on load!
   seatSyntheticParty(state, 4, A2B_MENU_ITEMS[1]); // Merged 4-seater at Bank A (T1+T2)
-  seatSyntheticParty(state, 2, A2B_MENU_ITEMS[0]); // 2-seater at Bank D (T10) near entrance
-  seatSyntheticParty(state, 2, A2B_MENU_ITEMS[5]); // 2-seater at Bank D (T11) eating
-  seatSyntheticParty(state, 2, A2B_MENU_ITEMS[2]); // 2-seater at Bank C (T7) waiting food
+  seatSyntheticParty(state, 2, A2B_MENU_ITEMS[0]); // 2-seater at Bank D (T14) near entrance
+  seatSyntheticParty(state, 2, A2B_MENU_ITEMS[5]); // 2-seater at Bank D (T15) eating
+  seatSyntheticParty(state, 4, A2B_MENU_ITEMS[6]); // Merged 4-seater at Bank C (T10+T11)
+  seatSyntheticParty(state, 2, A2B_MENU_ITEMS[2]); // 2-seater at Bank D (T16) waiting food
+  seatSyntheticParty(state, 2, A2B_MENU_ITEMS[3]); // 2-seater at Bank B (T5)
 
-  // Set T11 to eating and T12 to NEEDS_CLEANING so cleaner immediately gets work!
-  const t11 = state.tables.find((t) => t.id === 'T11');
-  if (t11) {
-    t11.state = 'EATING';
-    t11.eatRemainingSec = 14;
-    const c = state.customers.find((cust) => cust.tableId === 'T11');
+  // Set T15 to eating and T18 to NEEDS_CLEANING so cleaner immediately gets work!
+  const t15 = state.tables.find((t) => t.id === 'T15');
+  if (t15) {
+    t15.state = 'EATING';
+    t15.eatRemainingSec = 14;
+    const c = state.customers.find((cust) => cust.tableId === 'T15');
     if (c) c.state = 'EATING';
   }
-  const t12 = state.tables.find((t) => t.id === 'T12');
-  if (t12) {
-    t12.state = 'NEEDS_CLEANING';
+  const t18 = state.tables.find((t) => t.id === 'T18');
+  if (t18) {
+    t18.state = 'NEEDS_CLEANING';
   }
 
   // Spawn 3 right-column promenade customers
@@ -410,7 +413,7 @@ export function createInitialSimulationState(): SimulationState {
   spawnWalkInCustomer(state, 'EXPRESS_POS_ONLY', 1);
 
   addEvent(state, 'OPTIMIZER', 'Data-Driven Optimized Mode active: Zone runners + Cluster batching + Par-cook');
-  addEvent(state, 'TABLE', 'Auto-merged T1+T2 into 4-Seater for arriving family');
+  addEvent(state, 'TABLE', 'Auto-merged T1+T2 & T10+T11 into 4-Seaters for arriving families');
   addEvent(state, 'KDS', 'Batch #B-DOSA grouped on Griddle 1 (2x Masala/Ghee Roast)');
 
   return state;
@@ -524,7 +527,7 @@ export function splitAndFreeTable(state: SimulationState, primaryId: string): vo
     unit.state = 'FREE';
     unit.seats = 2;
     unit.y = unit.baseY;
-    unit.height = 42;
+    unit.height = TABLE_UNIT_HEIGHT;
     unit.mergedIntoId = null;
     unit.mergedUnitIds = [unit.id];
     unit.customerGroupId = null;

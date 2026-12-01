@@ -169,7 +169,7 @@ function renderFloorPlan(ctx: CanvasRenderingContext2D, state: SimulationState, 
   ctx.fillText('DINING AREA', d.x + 14, d.y + 20);
   ctx.fillStyle = '#64748B';
   ctx.font = '500 9px Inter, sans-serif';
-  ctx.fillText('Narrow Hall • Modular Auto-Merge', d.x + 94, d.y + 20);
+  ctx.fillText('18 Modular Tables (36 Seats) • Auto-Merge', d.x + 94, d.y + 20);
 
   // Zone Divider in Optimized Mode
   if (state.mode === 'OPTIMIZED') {
@@ -594,41 +594,41 @@ function drawModularTable(
 
   // Label & Seats
   ctx.fillStyle = colors.text;
-  ctx.font = '700 9.5px Inter, sans-serif';
+  ctx.font = '700 9px Inter, sans-serif';
   ctx.textAlign = 'center';
-  const title = isMerged ? `${tbl.mergedUnitIds.join('+')} (${tbl.seats}P)` : `${tbl.label} (${tbl.seats}P)`;
-  ctx.fillText(title, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 22 : 16));
+  const title = isMerged ? `${tbl.mergedUnitIds[0]}–${tbl.mergedUnitIds[tbl.mergedUnitIds.length - 1]} (${tbl.seats}P)` : `${tbl.label} (${tbl.seats}P)`;
+  ctx.fillText(title, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 19 : 15));
 
   // Sub-status or Live SLA Countdown
-  ctx.font = '700 8px "JetBrains Mono", monospace';
+  ctx.font = '700 7.8px "JetBrains Mono", monospace';
   if (tbl.state === 'WAITING_FOOD' && tbl.waitStartedAtSim !== null) {
     const elapsed = Math.max(0, Math.round(state.simTimeSec - tbl.waitStartedAtSim));
     const mm = Math.floor(elapsed / 60);
     const ss = elapsed % 60;
     const overSla = elapsed > 110;
     ctx.fillStyle = overSla && Math.sin(nowSec * 6) > 0 ? '#DC2626' : '#B45309';
-    ctx.fillText(`SLA ${mm}:${String(ss).padStart(2, '0')}`, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 38 : 30));
+    ctx.fillText(`Wait ${mm}:${String(ss).padStart(2, '0')}`, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 34 : 28));
   } else if (tbl.state === 'EATING') {
     ctx.fillStyle = '#0F766E';
-    ctx.fillText(`EATING`, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 38 : 30));
+    ctx.fillText(`Dining`, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 34 : 28));
   } else if (tbl.state === 'NEEDS_CLEANING') {
     ctx.fillStyle = '#BE123C';
-    ctx.fillText(`CLEAN`, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 38 : 30));
+    ctx.fillText(`Clear`, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 34 : 28));
   } else if (tbl.state === 'OCCUPIED_ORDERING') {
     ctx.fillStyle = '#0369A1';
-    ctx.fillText(`ORDERING`, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 38 : 30));
+    ctx.fillText(`Ordering`, tbl.x + tbl.width / 2, tbl.y + (isMerged ? 34 : 28));
   } else {
     ctx.fillStyle = '#047857';
-    ctx.fillText(`FREE`, tbl.x + tbl.width / 2, tbl.y + 30);
+    ctx.fillText(`Open`, tbl.x + tbl.width / 2, tbl.y + 28);
   }
 
   if (isMerged) {
-    drawRoundedRect(ctx, tbl.x + 6, tbl.y + tbl.height - 17, tbl.width - 12, 12, 4);
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    drawRoundedRect(ctx, tbl.x + 7, tbl.y + tbl.height - 16, tbl.width - 14, 12, 4);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
     ctx.fill();
     ctx.fillStyle = '#FDE68A';
-    ctx.font = '700 7px Inter, sans-serif';
-    ctx.fillText('AUTO-MERGED', tbl.x + tbl.width / 2, tbl.y + tbl.height - 8.5);
+    ctx.font = '700 6.8px Inter, sans-serif';
+    ctx.fillText(`MERGED ${tbl.seats}P`, tbl.x + tbl.width / 2, tbl.y + tbl.height - 7.5);
   }
 
   ctx.textAlign = 'left';
@@ -844,6 +844,7 @@ export const FloorPlanCanvas: React.FC<FloorPlanCanvasProps> = ({ compact = fals
     }
   };
 
+  const totalSeats = state.tables.length * 2;
   const occupiedSeats = state.tables
     .filter((t) => t.mergedIntoId === null && t.state !== 'FREE')
     .reduce((acc, t) => acc + t.seats, 0);
@@ -855,11 +856,11 @@ export const FloorPlanCanvas: React.FC<FloorPlanCanvasProps> = ({ compact = fals
         <div className="flex items-center gap-2">
           <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
           <h3 className="font-display text-sm font-bold text-slate-800">
-            Live 2D Spatial Twin
+            Live Restaurant Floor Plan
           </h3>
           {!compact && (
             <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100/80 text-amber-900">
-              {occupiedSeats}/24 Seats Active • {state.customers.length} Agents
+              {occupiedSeats}/{totalSeats} Seats • {state.tables.length} Tables • {state.customers.length} Guests
             </span>
           )}
         </div>
@@ -951,25 +952,31 @@ export const FloorPlanCanvas: React.FC<FloorPlanCanvasProps> = ({ compact = fals
         </div>
       </div>
 
-      {/* Compact Legend Footer */}
+      {/* Clear Visual Legend Footer */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-stone-50 border-t border-stone-200 text-[11px] text-slate-600">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-emerald-100 border border-emerald-500" /> Free
+            <span className="w-2.5 h-2.5 rounded-full bg-sky-600" /> Guests
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-amber-100 border border-amber-500" /> Waiting SLA
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 ring-2 ring-white" /> Staff
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-teal-100 border border-teal-600" /> Eating
+            <span className="w-2.5 h-2.5 rounded-sm bg-emerald-100 border border-emerald-500" /> Open
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-rose-100 border border-rose-500" /> Clean
+            <span className="w-2.5 h-2.5 rounded-sm bg-amber-100 border border-amber-500" /> Waiting Food
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-sm bg-teal-100 border border-teal-600" /> Dining
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-sm bg-rose-100 border border-rose-500" /> Needs Clear
           </span>
         </div>
         <div className="inline-flex items-center gap-1 text-slate-500">
           <Sparkles className="w-3 h-3 text-amber-500" />
-          <span>Click any staff avatar or table to inspect</span>
+          <span>Hover or click any table / staff badge</span>
         </div>
       </div>
     </div>

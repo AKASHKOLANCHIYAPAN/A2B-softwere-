@@ -112,7 +112,7 @@
                 <div class="col-span-6 p-3 rounded-lg bg-emerald-50/70 border border-emerald-400 flex flex-col justify-between text-xs">
                   <div>
                     <div class="font-bold">DINING AREA</div>
-                    <div class="text-[11px] text-slate-600 mt-1">12 Modular 2-Seaters<br/>Upper Zone (Runner 1)<br/>Lower Zone (Runner 2)</div>
+                    <div class="text-[11px] text-slate-600 mt-1">18 Modular 2-Seaters (36 Seats)<br/>Upper Zone (Runner 1)<br/>Lower Zone (Runner 2)</div>
                   </div>
                   <div class="py-1 px-2 rounded bg-amber-600 text-white text-[10px] font-bold text-center">ENTRANCE / EXIT</div>
                 </div>
@@ -127,7 +127,7 @@
               <div class="font-bold text-slate-900 text-base">Simulation &amp; Rendering Architecture</div>
               <p><strong class="text-slate-900">1. Ref-Backed State Loop:</strong> <code>SimulationProvider</code> steps <code>advanceSimulation(state, dt)</code> inside <code>requestAnimationFrame</code> without triggering 60fps React re-renders.</p>
               <p><strong class="text-slate-900">2. Dual-Frequency Sync:</strong> HTML5 Canvas reads <code>getLiveState()</code> at 60fps for smooth motion while React UI panels sync at ~6Hz + instantly on user interactions.</p>
-              <p><strong class="text-slate-900">3. A* Waypoint Navigation:</strong> <code>findPathAStar()</code> computes shortest collision-free routes over 38 architectural nodes.</p>
+              <p><strong class="text-slate-900">3. A* Waypoint Navigation:</strong> <code>findPathAStar()</code> computes shortest collision-free routes over 50 architectural nodes.</p>
               <p><strong class="text-slate-900">4. Spatial Heatmap Matrix:</strong> Moving agents deposit Gaussian-bled heat onto a 32&times;44 spatial grid with exponential decay.</p>
             </div>
           </div>
@@ -190,7 +190,7 @@
             <div class="bg-white rounded-xl border border-stone-200 p-5">
               <h3 class="font-bold text-base text-emerald-700 mb-3">Module C: Small-Space Seating Engine</h3>
               <ul class="space-y-2.5 text-sm text-slate-700">
-                <li><strong>12 Modular 2-Seaters (24 Seats):</strong> Arranged in 4 contiguous vertical banks.</li>
+                <li><strong>18 Modular 2-Seaters (36 Seats):</strong> Arranged in 4 contiguous vertical banks (T1&ndash;T18).</li>
                 <li><strong>Auto-Merge (2 &rarr; 4 &rarr; 6):</strong> Adjacent units slide together seamlessly into 4P/6P tables for families.</li>
                 <li><strong>Entrance Priority &amp; Auto-Split:</strong> Solo/duo guests fill Entrance BANK_D first; clearing restores 2-seaters automatically.</li>
               </ul>

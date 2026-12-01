@@ -18,7 +18,7 @@ An interactive, end-to-end **Restaurant Operations Command Center & 2D Spatial S
 
 1. **Exact 2D Architectural Spatial Twin (`src/components/FloorPlanCanvas.tsx`, `src/simulation/floorPlanLayout.ts`)**
    - Top full-width **Kitchen** (Dosa/Tiffin Griddle, Meals/Curry Line, Sweet Making & Refill Bay, Expedite Window).
-   - Left full-height **Dining Area** (12 modular 2-seaters in 4 banks + bottom-left main entrance).
+   - Left full-height **Dining Area** (18 modular 2-seaters / 36 seats across 4 banks + bottom-left main entrance).
    - Stacked right column: **Sweet Stall** (bordering Kitchen), **Juice & Filter Coffee Stall**, and **Express POS / Billing Desk**.
    - A* shortest-path navigation (`findPathAStar`), `1x/2x/5x` speed controls, `Spawn Rush`, and real-time `Heatmap` overlay.
 
