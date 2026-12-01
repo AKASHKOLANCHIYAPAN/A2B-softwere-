@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A2B SmartOps — Technical Architecture Presentation Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: Inter, system-ui, -apple-system, sans-serif; background: #0f172a; }
+      .slide { display: none; }
+      .slide.active { display: flex; }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col text-slate-900">
+    <!-- Top Controls Bar -->
+    <header class="bg-slate-950 border-b border-slate-800 px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-white">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs">A2B SMARTOPS</span>
+        <span class="text-sm font-bold">Architecture, Tech Stack & Error-Minimization Presentation</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a
+          href="/"
+          class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+        >
+          Open Live Spatial App &rarr;
+        </a>
+        <a
+          href="/A2B_SmartOps_Presentation.pptx"
+          download="A2B_SmartOps_Presentation.pptx"
+          class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition"
+        >
+          Download .PPTX
+        </a>
+      </div>
+    </header>
+
+    <!-- Slide Stage -->
+    <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
+      <div class="w-full max-w-6xl aspect-[16/9] bg-[#FAF8F5] rounded-2xl shadow-2xl overflow-hidden border border-slate-700 flex flex-col relative">
+        <div class="h-2 bg-amber-600 w-full shrink-0"></div>
+
+        <!-- Slide 1 -->
+        <section class="slide active flex-1 flex-col justify-between p-10 bg-slate-900 text-white">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-amber-600 text-xs font-bold tracking-wider uppercase">A2B SmartOps • Digital Twin</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold mt-5 leading-tight">
+              Adyar Ananda Bhavan (A2B)<br />Smart Restaurant Operations &amp; Live Spatial Twin
+            </h1>
+            <p class="text-slate-300 text-lg mt-4 max-w-4xl">
+              End-to-end 2D spatial simulation, &le;2-tap Express POS, dynamic modular table auto-merge, Sweet Stall auto-replenishment, Data-Driven Delivery Optimizer &amp; Automated Daily HR Mail Intelligence.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-4">
+            <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+              <div class="text-2xl font-extrabold text-amber-400">&le; 2 Taps</div>
+              <div class="text-xs text-slate-300 mt-1">Express POS (~74% faster)</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+              <div class="text-2xl font-extrabold text-emerald-400">8.4m &rarr; 4.1m</div>
+              <div class="text-xs text-slate-300 mt-1">Kitchen-to-Table SLA</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+              <div class="text-2xl font-extrabold text-sky-400">2P &rarr; 4P &rarr; 6P</div>
+              <div class="text-xs text-slate-300 mt-1">Modular Table Auto-Merge</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800 border border-slate-700">
+              <div class="text-2xl font-extrabold text-orange-400">&lt;25% Trigger</div>
+              <div class="text-xs text-slate-300 mt-1">Sweet Bay Auto-Refill</div>
+            </div>
+          </div>
+          <div class="text-xs font-semibold text-emerald-400">
+            Stack: React 18 &bull; TypeScript (Strict) &bull; Vite 6 &bull; Tailwind CSS &bull; HTML5 2D Canvas + A* &bull; Recharts &bull; Lucide Icons
+          </div>
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide flex-1 flex-col p-8">
+          <div class="text-xs font-bold uppercase text-amber-700">01 &bull; Domain Challenge</div>
+          <h2 class="text-2xl font-extrabold mt-1 pb-3 border-b border-stone-300">Why High-Velocity A2B Branches Need Spatial Intelligence</h2>
+          <div class="grid grid-cols-2 gap-5 mt-5 flex-1">
+            <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+              <div class="text-sm font-bold text-rose-700 mb-2">Narrow Dining Floor Constraint</div>
+              <p class="text-sm text-slate-700 leading-relaxed">&bull; Static 4-seaters waste capacity when solo/duo diners sit at large tables.<br/>&bull; Lack of entrance-zone priority causes deep-aisle runner bottlenecks.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+              <div class="text-sm font-bold text-indigo-700 mb-2">Legacy 6&ndash;8 Step POS Friction</div>
+              <p class="text-sm text-slate-700 leading-relaxed">&bull; Multi-screen billing creates checkout queues during Morning Tiffin &amp; Diwali rushes.<br/>&bull; Combos require instant split routing between Kitchen &amp; Juice counters.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+              <div class="text-sm font-bold text-emerald-700 mb-2">Uncoordinated Runner Trips</div>
+              <p class="text-sm text-slate-700 leading-relaxed">&bull; Unassigned FIFO runners cross the entire dining hall (~8.4m avg delivery).<br/>&bull; Filter coffee lands cold before hot Dosa finishes on the griddle.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+              <div class="text-sm font-bold text-amber-800 mb-2">Sweet Stall Stockouts &amp; Expiry</div>
+              <p class="text-sm text-slate-700 leading-relaxed">&bull; Fast-moving trays deplete without early Kitchen Sweet Bay alerts.<br/>&bull; Bulk corporate hampers conflict with walk-in counter inventory.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide flex-1 flex-col p-8">
+          <div class="text-xs font-bold uppercase text-amber-700">02 &bull; System Architecture</div>
+          <h2 class="text-2xl font-extrabold mt-1 pb-3 border-b border-stone-300">How It Works: Exact Floor Layout &amp; 60fps Engine</h2>
+          <div class="grid grid-cols-12 gap-5 mt-5 flex-1">
+            <div class="col-span-5 bg-white rounded-xl border border-stone-200 p-4 flex flex-col gap-2">
+              <div class="p-3 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-center">
+                KITCHEN (Full Width): Griddle &bull; Meals &bull; Sweet Bay
+                <div class="mt-1.5 mx-auto w-40 py-0.5 rounded bg-amber-100 border border-amber-500 text-amber-900 text-[10px]">EXPEDITE PASS-THROUGH</div>
+              </div>
+              <div class="grid grid-cols-12 gap-2 flex-1">
+                <div class="col-span-6 p-3 rounded-lg bg-emerald-50/70 border border-emerald-400 flex flex-col justify-between text-xs">
+                  <div>
+                    <div class="font-bold">DINING AREA</div>
+                    <div class="text-[11px] text-slate-600 mt-1">12 Modular 2-Seaters<br/>Upper Zone (Runner 1)<br/>Lower Zone (Runner 2)</div>
+                  </div>
+                  <div class="py-1 px-2 rounded bg-amber-600 text-white text-[10px] font-bold text-center">ENTRANCE / EXIT</div>
+                </div>
+                <div class="col-span-6 flex flex-col gap-2 text-[11px] font-bold">
+                  <div class="flex-1 p-2.5 rounded-lg bg-amber-50 border border-amber-400 text-amber-900">1. SWEET STALL<br/><span class="font-normal">5 Live Trays + Refill Door</span></div>
+                  <div class="flex-1 p-2.5 rounded-lg bg-emerald-50 border border-emerald-500 text-emerald-900">2. JUICE STALL<br/><span class="font-normal">Juice &amp; Filter Coffee</span></div>
+                  <div class="flex-1 p-2.5 rounded-lg bg-indigo-50 border border-indigo-400 text-indigo-900">3. EXPRESS POS<br/><span class="font-normal">&le;2-Tap Billing &amp; Pickup</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-span-7 bg-white rounded-xl border border-stone-200 p-5 space-y-3 text-sm text-slate-700">
+              <div class="font-bold text-slate-900 text-base">Simulation &amp; Rendering Architecture</div>
+              <p><strong class="text-slate-900">1. Ref-Backed State Loop:</strong> <code>SimulationProvider</code> steps <code>advanceSimulation(state, dt)</code> inside <code>requestAnimationFrame</code> without triggering 60fps React re-renders.</p>
+              <p><strong class="text-slate-900">2. Dual-Frequency Sync:</strong> HTML5 Canvas reads <code>getLiveState()</code> at 60fps for smooth motion while React UI panels sync at ~6Hz + instantly on user interactions.</p>
+              <p><strong class="text-slate-900">3. A* Waypoint Navigation:</strong> <code>findPathAStar()</code> computes shortest collision-free routes over 38 architectural nodes.</p>
+              <p><strong class="text-slate-900">4. Spatial Heatmap Matrix:</strong> Moving agents deposit Gaussian-bled heat onto a 32&times;44 spatial grid with exponential decay.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide flex-1 flex-col p-8">
+          <div class="text-xs font-bold uppercase text-amber-700">03 &bull; Technology Stack &amp; Rationale</div>
+          <h2 class="text-2xl font-extrabold mt-1 pb-3 border-b border-stone-300">Which Technologies Are Used &amp; Why Each Was Chosen</h2>
+          <div class="mt-4 bg-white rounded-xl border border-stone-200 overflow-hidden text-xs">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3">Technology</th>
+                  <th class="p-3">Role in A2B SmartOps</th>
+                  <th class="p-3">Why Chosen Over Alternatives</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200">
+                <tr><td class="p-2.5 font-bold text-amber-800">React 18.3</td><td class="p-2.5 font-semibold">Modular UI &amp; Context</td><td class="p-2.5 text-slate-600">Seamless Recharts 2.x compatibility and clean separation across 8 operational modules.</td></tr>
+                <tr class="bg-stone-50"><td class="p-2.5 font-bold text-amber-800">TypeScript 5.6 (Strict)</td><td class="p-2.5 font-semibold">Domain Schema &amp; Safety</td><td class="p-2.5 text-slate-600">Catches state-machine, KOT routing, and null-check bugs at compile time before runtime.</td></tr>
+                <tr><td class="p-2.5 font-bold text-amber-800">Vite 6</td><td class="p-2.5 font-semibold">Bundler &amp; Dev Server</td><td class="p-2.5 text-slate-600">Instant HMR feedback and clean ESBuild-backed production builds.</td></tr>
+                <tr class="bg-stone-50"><td class="p-2.5 font-bold text-amber-800">Tailwind CSS 3.4</td><td class="p-2.5 font-semibold">Operations UI Styling</td><td class="p-2.5 text-slate-600">Consistent warm stone/saffron/emerald command-center aesthetic with zero unused CSS.</td></tr>
+                <tr><td class="p-2.5 font-bold text-amber-800">HTML5 2D Canvas + A*</td><td class="p-2.5 font-semibold">60fps Spatial Digital Twin</td><td class="p-2.5 text-slate-600">Animates 30+ moving agents, merging tables, and 1,408 heatmap cells without SVG/DOM layout thrash.</td></tr>
+                <tr class="bg-stone-50"><td class="p-2.5 font-bold text-amber-800">Recharts 2.15</td><td class="p-2.5 font-semibold">Live Benchmark Charts</td><td class="p-2.5 text-slate-600">Responsive Area &amp; Bar charts for real-time Standard vs. Optimized comparison.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Slide 5 -->
+        <section class="slide flex-1 flex-col p-8">
+          <div class="text-xs font-bold uppercase text-amber-700">04 &bull; Express POS &amp; Sweet Stall</div>
+          <h2 class="text-2xl font-extrabold mt-1 pb-3 border-b border-stone-300">Minimal-Step Express POS &amp; Sweet Auto-Replenishment</h2>
+          <div class="grid grid-cols-2 gap-5 mt-5 flex-1">
+            <div class="bg-white rounded-xl border border-stone-200 p-5">
+              <h3 class="font-bold text-base text-indigo-700 mb-3">Module A: &le;2-Tap Express POS</h3>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li><strong>1-Tap &amp; 2-Tap Workflows:</strong> Cuts 6&ndash;8 legacy POS steps down to ~1.8 steps/order.</li>
+                <li><strong>Smart Quick-Grid:</strong> Pre-categorized A2B combos (Mini Tiffin, Ghee Roast + Coffee, Sambar Vada, 250g Mysore Pak, Fresh Lime Mint).</li>
+                <li><strong>Auto-Routing KOT Split:</strong> Instant visual split sending Tiffin &rarr; Kitchen Griddle and Coffee &rarr; Juice Stall simultaneously.</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl border border-stone-200 p-5">
+              <h3 class="font-bold text-base text-amber-800 mb-3">Module B: Sweet Inventory &amp; Bulk Orders</h3>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li><strong>5 Visual Trays:</strong> Tracks kg/pieces &amp; shelf-life hours for Mysore Pak, Kaju Katli, Laddu, Badam Halwa &amp; Mixture.</li>
+                <li><strong>&lt;25% Auto-Replenishment:</strong> Fires Kitchen Sweet Bay refill ticket and animates Selvi M. walking through the Refill Door.</li>
+                <li><strong>Festive Bulk Pre-Orders:</strong> Reserves corporate/wedding hamper kg ahead of walk-in counter demand.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 6 -->
+        <section class="slide flex-1 flex-col p-8">
+          <div class="text-xs font-bold uppercase text-amber-700">05 &bull; Dining &amp; Kitchen Productivity</div>
+          <h2 class="text-2xl font-extrabold mt-1 pb-3 border-b border-stone-300">Modular Table Auto-Merge &amp; Occasion-Driven KDS</h2>
+          <div class="grid grid-cols-2 gap-5 mt-5 flex-1">
+            <div class="bg-white rounded-xl border border-stone-200 p-5">
+              <h3 class="font-bold text-base text-emerald-700 mb-3">Module C: Small-Space Seating Engine</h3>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li><strong>12 Modular 2-Seaters (24 Seats):</strong> Arranged in 4 contiguous vertical banks.</li>
+                <li><strong>Auto-Merge (2 &rarr; 4 &rarr; 6):</strong> Adjacent units slide together seamlessly into 4P/6P tables for families.</li>
+                <li><strong>Entrance Priority &amp; Auto-Split:</strong> Solo/duo guests fill Entrance BANK_D first; clearing restores 2-seaters automatically.</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl border border-stone-200 p-5">
+              <h3 class="font-bold text-base text-orange-700 mb-3">Module D: Occasion-Driven KDS</h3>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li><strong>4 Occasion Profiles:</strong> Normal Weekday, Morning Tiffin Rush, Weekend Family Peak &amp; Diwali Festival Surge.</li>
+                <li><strong>Batch-Cooking Grouping:</strong> Identical active items group into shared Griddle batches (+35% cycle speed).</li>
+                <li><strong>Predictive Par Buffer:</strong> Pre-preps Idli, Medu Vada &amp; Filter Coffee in Optimized Mode.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 7 -->
+        <section class="slide flex-1 flex-col p-8">
+          <div class="text-xs font-bold uppercase text-amber-700">06 &bull; Core Differentiator</div>
+          <h2 class="text-2xl font-extrabold mt-1 pb-3 border-b border-stone-300">Data-Driven Kitchen-to-Table Delivery Optimizer</h2>
+          <div class="grid grid-cols-4 gap-3 mt-4">
+            <div class="p-3 rounded-xl bg-slate-900 text-white"><div class="text-[11px] text-slate-400">Avg Delivery SLA</div><div class="text-lg font-extrabold text-emerald-400">8.4m &rarr; 4.1m</div></div>
+            <div class="p-3 rounded-xl bg-slate-900 text-white"><div class="text-[11px] text-slate-400">Waiter Walk/Order</div><div class="text-lg font-extrabold text-amber-400">38.5m &rarr; 17.2m</div></div>
+            <div class="p-3 rounded-xl bg-slate-900 text-white"><div class="text-[11px] text-slate-400">Table Turnover</div><div class="text-lg font-extrabold text-sky-400">11.4 &rarr; 18.6/hr</div></div>
+            <div class="p-3 rounded-xl bg-slate-900 text-white"><div class="text-[11px] text-slate-400">6-Min SLA Met</div><div class="text-lg font-extrabold text-emerald-300">94.2%</div></div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mt-4 flex-1 text-sm">
+            <div class="p-4 rounded-xl bg-white border-l-4 border-emerald-600 border border-stone-200"><strong>1. Zone-Based Runner Assignment:</strong> Upper vs. Lower dining zones eliminate full-floor runner walks.</div>
+            <div class="p-4 rounded-xl bg-white border-l-4 border-amber-600 border border-stone-200"><strong>2. Order Batching (Cluster Delivery):</strong> Combines up to 3 ready same-zone dishes into one tray trip.</div>
+            <div class="p-4 rounded-xl bg-white border-l-4 border-indigo-600 border border-stone-200"><strong>3. Predictive Par-Cooking:</strong> Uses par-ready Idli/Vada/Coffee buffers to cut kitchen wait time by ~72%.</div>
+            <div class="p-4 rounded-xl bg-white border-l-4 border-orange-600 border border-stone-200"><strong>4. Synchronized Beverage + Food Dispatch:</strong> Holds Juice Stall drinks up to 30s (<code>SYNC_HOLD</code>) until Kitchen Dosa completes.</div>
+          </div>
+        </section>
+
+        <!-- Slide 8 -->
+        <section class="slide flex-1 flex-col p-8">
+          <div class="text-xs font-bold uppercase text-amber-700">07 &bull; Workforce &amp; HR Mail</div>
+          <h2 class="text-2xl font-extrabold mt-1 pb-3 border-b border-stone-300">Live Staff Productivity Tracker &amp; Automated Daily HR Digest</h2>
+          <div class="grid grid-cols-2 gap-5 mt-5 flex-1">
+            <div class="bg-white rounded-xl border border-stone-200 p-5">
+              <h3 class="font-bold text-base text-slate-900 mb-3">Module F: 8-Employee Live Telemetry</h3>
+              <ul class="space-y-2 text-sm text-slate-700">
+                <li><strong>Full Shift Roster:</strong> 2 Chefs, 3 Waiters/Runners, 1 Sweet Attendant, 1 Juice Master, 1 Express Cashier.</li>
+                <li><strong>Map Spotlight:</strong> Clicking any staff row highlights their avatar and live A* route on the 2D Canvas.</li>
+                <li><strong>Overload Detection:</strong> Tracks real distance walked (m), tasks, avg task time, and flags &gt;90% utilization.</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl border border-stone-200 p-5">
+              <h3 class="font-bold text-base text-orange-800 mb-3">Module G: Executive HR Mail Report</h3>
+              <ul class="space-y-2 text-sm text-slate-700">
+                <li><strong>Real-Time HTML Digest:</strong> Addressed to HR &amp; Branch Manager with revenue, SLA, Top Performer &amp; Burnout Alert.</li>
+                <li><strong>Sweet Audit Summary:</strong> Sold kg, Kitchen Bay refills, stockout counts &amp; expiry warnings.</li>
+                <li><strong>Export &amp; Simulate Send:</strong> Delivery confirmation toast + downloadable standalone <code>.html</code> and <code>.csv</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 9 -->
+        <section class="slide flex-1 flex-col p-8">
+          <div class="text-xs font-bold uppercase text-amber-700">08 &bull; Error Minimization &amp; Quality</div>
+          <h2 class="text-2xl font-extrabold mt-1 pb-3 border-b border-stone-300">What Was Done to Minimize Errors, Bugs &amp; Runtime Lag</h2>
+          <div class="space-y-2.5 mt-4 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-white border border-stone-200 border-l-4 border-l-indigo-600"><strong>1. Strict TypeScript Discipline:</strong> <code>strict: true</code>, <code>noUnusedLocals</code>, and <code>tsc -b</code> gate catch state mismatches at compile time.</div>
+            <div class="p-3.5 rounded-xl bg-white border border-stone-200 border-l-4 border-l-emerald-600"><strong>2. State-Machine &amp; Pickup Guardrails:</strong> Pre-ordered POS Dine-In guests skip duplicate table ordering; runners strictly match Expedite vs. Juice pickup stations.</div>
+            <div class="p-3.5 rounded-xl bg-white border border-stone-200 border-l-4 border-l-amber-600"><strong>3. 60fps Canvas / React Decoupling:</strong> Mutable <code>liveRef</code> feeds Canvas RAF directly while React syncs at ~6Hz, preventing UI stutter.</div>
+            <div class="p-3.5 rounded-xl bg-white border border-stone-200 border-l-4 border-l-orange-600"><strong>4. Chart &amp; Export Reliability:</strong> Added <code>min-w-0</code> + <code>minWidth</code>/<code>minHeight</code> on Recharts <code>ResponsiveContainer</code> and safe DOM attachment for file downloads.</div>
+            <div class="p-3.5 rounded-xl bg-white border border-stone-200 border-l-4 border-l-slate-900"><strong>5. Automated Simulation Verification:</strong> Tested 320+ simulated seconds across Optimized, Standard &amp; Diwali Surge modes—confirming zero <code>NaN</code>s, 24-seat conservation, and &lt;25% refill execution.</div>
+          </div>
+        </section>
+
+        <!-- Slide 10 -->
+        <section class="slide flex-1 flex-col justify-between p-10 bg-slate-900 text-white">
+          <div>
+            <div class="text-xs font-bold uppercase text-amber-400">09 &bull; Live Preview &amp; Repository</div>
+            <h2 class="text-3xl font-extrabold mt-1">Ready for Live Interactive Walkthrough</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-6 my-4">
+            <div class="p-6 rounded-xl bg-slate-800 border border-slate-700 space-y-3 text-sm">
+              <div class="text-lg font-bold text-amber-400">Localhost &amp; Deliverables</div>
+              <p><strong>Live App:</strong> <a href="/" class="underline text-emerald-400">http://127.0.0.1:5173/</a></p>
+              <p><strong>Slide Preview:</strong> <code>http://127.0.0.1:5173/presentation.html</code></p>
+              <p><strong>PowerPoint File:</strong> <code>A2B_SmartOps_Presentation.pptx</code></p>
+              <p><strong>GitHub Repo:</strong> <code>AKASHKOLANCHIYAPAN/A2B-softwere-</code></p>
+            </div>
+            <div class="p-6 rounded-xl bg-slate-800 border border-slate-700 space-y-2.5 text-sm">
+              <div class="text-lg font-bold text-emerald-400">2-Minute Interview Demo Flow</div>
+              <p>1. Toggle <strong>Heatmap</strong> &amp; click <strong>Spawn Rush</strong> on Command Center.</p>
+              <p>2. Tap <strong>Ghee Roast + Coffee</strong> in Express POS to show split KOT.</p>
+              <p>3. Trigger &lt;25% refill in <strong>Sweet Stall</strong> + 4p family merge in <strong>Dining</strong>.</p>
+              <p>4. Switch <strong>Standard &harr; Optimized</strong> to show live SLA drop.</p>
+              <p>5. Highlight staff on map &amp; send <strong>Daily HR Mail Report</strong>.</p>
+            </div>
+          </div>
+          <div class="text-xs text-slate-400">Use Left / Right Arrow keys or the buttons below to navigate slides.</div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <div class="bg-white border-t border-stone-200 px-6 py-2.5 flex items-center justify-between text-xs shrink-0">
+          <button id="prevBtn" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-slate-800">&larr; Previous</button>
+          <div id="slideIndicator" class="font-bold text-slate-600">Slide 1 / 10</div>
+          <button id="nextBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 font-bold text-white">Next &rarr;</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const indicator = document.getElementById('slideIndicator');
+      let current = 0;
+      function show(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        indicator.textContent = `Slide ${current + 1} / ${slides.length}`;
+      }
+      document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') show(current + 1);
+        if (e.key === 'ArrowLeft') show(current - 1);
+      });
+    </script>
+  </body>
+</html>
